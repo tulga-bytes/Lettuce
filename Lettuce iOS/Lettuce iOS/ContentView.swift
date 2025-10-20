@@ -29,12 +29,17 @@ struct ContentView: View {
                     }
             }
             .navigationBarTitle(Text("Habit Tracking"))
-            .navigationBarItems(trailing:
-                Button(action: {
-                    self.showingAddActivityView = true
-                }, label: {
-                    Image(systemName: "plus")
-                })
+            .navigationBarItems(
+                leading:
+                    NavigationLink(destination: HelloView()) {
+                        Image(systemName: "hand.wave")
+                    },
+                trailing:
+                    Button(action: {
+                        self.showingAddActivityView = true
+                    }, label: {
+                        Image(systemName: "plus")
+                    })
             )
             .sheet(isPresented: $showingAddActivityView) {
                     AddActivity(activities: self.activities)
